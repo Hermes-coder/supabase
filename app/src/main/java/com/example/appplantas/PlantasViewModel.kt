@@ -2,10 +2,12 @@ package com.example.appplantas
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 data class PlantasUiState(
     val plantas: List<Planta> = emptyList(),
@@ -26,7 +28,9 @@ class PlantasViewModel : ViewModel() {
         viewModelScope.launch {
             _uiState.value = _uiState.value.copy(isLoading = true, error = null)
             try {
-                val plantas = PlantasRemoteDataSource.fetchPlantas()
+                val plantas = withContext(Dispatchers.IO) {
+                    PlantasRemoteDataSource.fetchPlantas()
+                }
                 val aleatorias = plantas.shuffled().take(3)
                 _uiState.value = _uiState.value.copy(
                     plantas = plantas,
@@ -48,8 +52,8 @@ class PlantasViewModel : ViewModel() {
         } else {
             _uiState.value.plantas.filter { planta ->
                 planta.nombreComun?.contains(query, ignoreCase = true) == true ||
-                planta.nombreCientifico?.contains(query, ignoreCase = true) == true ||
-                planta.familia?.contains(query, ignoreCase = true) == true
+                        planta.nombreCientifico?.contains(query, ignoreCase = true) == true ||
+                        planta.familia?.contains(query, ignoreCase = true) == true
             }
         }
         _uiState.value = _uiState.value.copy(
@@ -67,4 +71,3 @@ class PlantasViewModel : ViewModel() {
         return _uiState.value.plantas.filter { favoritos.contains(it.nombreComun) }
     }
 }
-

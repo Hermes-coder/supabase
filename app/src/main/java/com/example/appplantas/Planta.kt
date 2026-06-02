@@ -10,6 +10,8 @@ data class Planta(
     val manejo: String? = null,
     val formaDeVida: String? = null,
     val habitat: String? = null,
+    val descripcionUso: String? = null,
+    val imagenUrl: String? = null,
     val categoria1: String? = null,
     val categoria2: String? = null,
     val categoria3: String? = null,
@@ -24,30 +26,26 @@ data class Planta(
 ) {
     companion object {
         fun fromJson(json: JSONObject): Planta = Planta(
-            nombreCientifico = json.optStringOrNull("nombre_cientifico"),
-            nombreComun = json.optStringOrNull("nombre_comun"),
-            familia = json.optStringOrNull("familia"),
-            origen = json.optStringOrNull("origen"),
-            manejo = json.optStringOrNull("manejo"),
-            formaDeVida = json.optStringOrNull("forma_de_vida"),
-            habitat = json.optStringOrNull("habitat"),
-            categoria1 = json.optStringOrNull("categoria_1"),
-            categoria2 = json.optStringOrNull("categoria_2"),
-            categoria3 = json.optStringOrNull("categoria_3"),
-            categoria4 = json.optStringOrNull("categoria_4"),
-            categoria5 = json.optStringOrNull("categoria_5"),
-            categoria6 = json.optStringOrNull("categoria_6"),
-            categoria7 = json.optStringOrNull("categoria_7"),
-            categoria8 = json.optStringOrNull("categoria_8"),
-            categoria9 = json.optStringOrNull("categoria_9"),
-            categoria10 = json.optStringOrNull("categoria_10"),
-            categoria11 = json.optStringOrNull("categoria_11")
+            nombreCientifico = json.optString("nombre_cientifico", null),
+            nombreComun = json.optString("nombre_comun", null),
+            familia = json.optString("familia", null),
+            origen = json.optString("origen", null),
+            manejo = json.optString("manejo", null),
+            formaDeVida = json.optString("forma_de_vida", null),
+            habitat = json.optString("habitat", null),
+            descripcionUso = json.optString("descripcion_uso", null),
+            imagenUrl = json.optString("imagen_url", null),
+            categoria1 = json.optString("categoria_1", null),
+            categoria2 = json.optString("categoria_2", null),
+            categoria3 = json.optString("categoria_3", null),
+            categoria4 = json.optString("categoria_4", null),
+            categoria5 = json.optString("categoria_5", null),
+            categoria6 = json.optString("categoria_6", null),
+            categoria7 = json.optString("categoria_7", null),
+            categoria8 = json.optString("categoria_8", null),
+            categoria9 = json.optString("categoria_9", null),
+            categoria10 = json.optString("categoria_10", null),
+            categoria11 = json.optString("categoria_11", null)
         )
     }
 }
-
-private fun JSONObject.optStringOrNull(name: String): String? {
-    if (!has(name) || isNull(name)) return null
-    return optString(name).takeIf { it.isNotBlank() }
-}
-

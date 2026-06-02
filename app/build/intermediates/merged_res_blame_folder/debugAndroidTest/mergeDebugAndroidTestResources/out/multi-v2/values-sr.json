@@ -4,24 +4,7 @@
             "outputFile": "com.example.appplantas.test.app-mergeDebugAndroidTestResources-29:/values-sr/values-sr.xml",
             "map": [
                 {
-                    "source": "C:\\Users\\Miguel Antonio\\.gradle\\caches\\9.3.1\\transforms\\22e6d9199a9902548422f42afd46353d\\workspace\\transformed\\core-1.15.0\\res\\values-sr\\values-sr.xml",
-                    "from": {
-                        "startLines": "2,3,4,5,6,7,8,9",
-                        "startColumns": "4,4,4,4,4,4,4,4",
-                        "startOffsets": "55,153,255,352,456,560,665,781",
-                        "endColumns": "97,101,96,103,103,104,115,100",
-                        "endOffsets": "148,250,347,451,555,660,776,877"
-                    },
-                    "to": {
-                        "startLines": "3,4,5,6,7,8,9,26",
-                        "startColumns": "4,4,4,4,4,4,4,4",
-                        "startOffsets": "194,292,394,491,595,699,804,2291",
-                        "endColumns": "97,101,96,103,103,104,115,100",
-                        "endOffsets": "287,389,486,590,694,799,915,2387"
-                    }
-                },
-                {
-                    "source": "C:\\Users\\Miguel Antonio\\.gradle\\caches\\9.3.1\\transforms\\75239d8f641c74841f52dc34d0e043f4\\workspace\\transformed\\ui-release\\res\\values-sr\\values-sr.xml",
+                    "source": "C:\\Users\\magdi\\.gradle\\caches\\9.4.1\\transforms\\9ea5a92ba21376de40f921e158d02483\\transformed\\ui-release\\res\\values-sr\\values-sr.xml",
                     "from": {
                         "startLines": "2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21",
                         "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4",
@@ -35,6 +18,23 @@
                         "startOffsets": "105,920,1017,1104,1201,1302,1388,1465,1556,1648,1733,1813,1898,1971,2060,2137,2215,2392,2471,2541",
                         "endColumns": "88,96,86,96,100,85,76,90,91,84,79,84,72,88,76,77,75,78,69,117",
                         "endOffsets": "189,1012,1099,1196,1297,1383,1460,1551,1643,1728,1808,1893,1966,2055,2132,2210,2286,2466,2536,2654"
+                    }
+                },
+                {
+                    "source": "C:\\Users\\magdi\\.gradle\\caches\\9.4.1\\transforms\\2d26b899659bf297659c84a9829922d4\\transformed\\core-1.15.0\\res\\values-sr\\values-sr.xml",
+                    "from": {
+                        "startLines": "2,3,4,5,6,7,8,9",
+                        "startColumns": "4,4,4,4,4,4,4,4",
+                        "startOffsets": "55,153,255,352,456,560,665,781",
+                        "endColumns": "97,101,96,103,103,104,115,100",
+                        "endOffsets": "148,250,347,451,555,660,776,877"
+                    },
+                    "to": {
+                        "startLines": "3,4,5,6,7,8,9,26",
+                        "startColumns": "4,4,4,4,4,4,4,4",
+                        "startOffsets": "194,292,394,491,595,699,804,2291",
+                        "endColumns": "97,101,96,103,103,104,115,100",
+                        "endOffsets": "287,389,486,590,694,799,915,2387"
                     }
                 }
             ]

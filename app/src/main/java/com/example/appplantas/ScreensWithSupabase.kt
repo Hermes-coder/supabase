@@ -17,6 +17,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -24,7 +25,13 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
-import com.example.appplantas.ui.theme.*
+import coil.compose.AsyncImage
+
+val PrimaryGreen = Color(0xFF6EE619)
+val BackgroundLight = Color(0xFFF7F8F6)
+val Sage = Color(0xFF728863)
+val Earth = Color(0xFF4A3728)
+val DarkText = Color(0xFF182111)
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -74,6 +81,8 @@ fun InicioScreen(
                     colors = OutlinedTextFieldDefaults.colors(
                         focusedContainerColor = Color.White,
                         unfocusedContainerColor = Color.White,
+                        focusedTextColor = DarkText,
+                        unfocusedTextColor = DarkText,
                         focusedBorderColor = PrimaryGreen,
                         unfocusedBorderColor = Sage.copy(alpha = 0.3f)
                     ),
@@ -127,25 +136,15 @@ fun PlantaDiaCard(planta: Planta, onClick: () -> Unit) {
     Card(
         shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(containerColor = Color.White),
-        modifier = Modifier
-            .width(200.dp)
-            .clickable(onClick = onClick)
+        modifier = Modifier.width(200.dp).clickable(onClick = onClick)
     ) {
         Column {
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(120.dp)
-                    .background(PrimaryGreen.copy(alpha = 0.1f)),
-                contentAlignment = Alignment.Center
-            ) {
-                Icon(
-                    Icons.Default.LocalFlorist,
-                    contentDescription = null,
-                    tint = PrimaryGreen,
-                    modifier = Modifier.size(64.dp)
-                )
-            }
+            AsyncImage(
+                model = planta.imagenUrl,
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.fillMaxWidth().height(120.dp).background(PrimaryGreen.copy(alpha = 0.1f))
+            )
             Text(
                 text = planta.nombreComun ?: "Planta",
                 fontWeight = FontWeight.Bold,
@@ -263,7 +262,11 @@ fun HierbasMedicinalesScreen(
                         shape = RoundedCornerShape(16.dp),
                         colors = OutlinedTextFieldDefaults.colors(
                             focusedContainerColor = Color.White,
-                            unfocusedContainerColor = Color.White
+                            unfocusedContainerColor = Color.White,
+                            focusedTextColor = DarkText,
+                            unfocusedTextColor = DarkText,
+                            focusedBorderColor = PrimaryGreen,
+                            unfocusedBorderColor = Sage.copy(alpha = 0.3f)
                         )
                     )
                 }
@@ -313,20 +316,12 @@ fun PlantaListCard(
         modifier = Modifier.fillMaxWidth()
     ) {
         Column(modifier = Modifier.clickable(onClick = onClick)) {
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(150.dp)
-                    .background(PrimaryGreen.copy(alpha = 0.1f)),
-                contentAlignment = Alignment.Center
-            ) {
-                Icon(
-                    Icons.Default.LocalFlorist,
-                    contentDescription = null,
-                    tint = PrimaryGreen,
-                    modifier = Modifier.size(64.dp)
-                )
-            }
+            AsyncImage(
+                model = planta.imagenUrl,
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.fillMaxWidth().height(150.dp).background(PrimaryGreen.copy(alpha = 0.1f))
+            )
             Column(modifier = Modifier.padding(16.dp)) {
                 Row(
                     horizontalArrangement = Arrangement.SpaceBetween,
@@ -371,31 +366,19 @@ fun DetalleHierbaScreen(
     ) { padding ->
         if (planta != null) {
             LazyColumn(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(padding)
+                modifier = Modifier.fillMaxSize().padding(padding)
             ) {
                 item {
                     Box {
-                        Box(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .height(250.dp)
-                                .background(PrimaryGreen.copy(alpha = 0.1f)),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Icon(
-                                Icons.Default.LocalFlorist,
-                                contentDescription = null,
-                                tint = PrimaryGreen,
-                                modifier = Modifier.size(100.dp)
-                            )
-                        }
+                        AsyncImage(
+                            model = planta.imagenUrl,
+                            contentDescription = null,
+                            contentScale = ContentScale.Crop,
+                            modifier = Modifier.fillMaxWidth().height(250.dp).background(PrimaryGreen.copy(alpha = 0.1f))
+                        )
                         IconButton(
                             onClick = { navController.popBackStack() },
-                            modifier = Modifier
-                                .padding(16.dp)
-                                .background(Color.White.copy(alpha = 0.7f), CircleShape)
+                            modifier = Modifier.padding(16.dp).background(Color.White.copy(alpha = 0.7f), CircleShape)
                         ) {
                             Icon(Icons.Default.ArrowBack, contentDescription = null, tint = DarkText)
                         }
@@ -414,11 +397,8 @@ fun DetalleHierbaScreen(
                             }
                             IconButton(onClick = {
                                 isFavorite = !isFavorite
-                                if (isFavorite) {
-                                    favoritosManager.agregarFavorito(planta.nombreComun ?: "")
-                                } else {
-                                    favoritosManager.removerFavorito(planta.nombreComun ?: "")
-                                }
+                                if (isFavorite) favoritosManager.agregarFavorito(planta.nombreComun ?: "")
+                                else favoritosManager.removerFavorito(planta.nombreComun ?: "")
                             }) {
                                 Icon(
                                     if (isFavorite) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
@@ -433,6 +413,13 @@ fun DetalleHierbaScreen(
                         Text("Origen: ${planta.origen ?: "N/A"}", fontSize = 16.sp, color = Sage)
                         Text("Hábitat: ${planta.habitat ?: "N/A"}", fontSize = 16.sp, color = Sage)
                         Spacer(modifier = Modifier.height(24.dp))
+
+                        if (!planta.descripcionUso.isNullOrBlank()) {
+                            Text("Descripción de Uso", fontSize = 20.sp, fontWeight = FontWeight.Bold, color = Earth)
+                            Spacer(modifier = Modifier.height(8.dp))
+                            Text(planta.descripcionUso!!, fontSize = 16.sp, color = Color.DarkGray)
+                            Spacer(modifier = Modifier.height(24.dp))
+                        }
 
                         if (!planta.manejo.isNullOrBlank()) {
                             Text("Manejo", fontSize = 20.sp, fontWeight = FontWeight.Bold, color = Earth)
@@ -717,7 +704,7 @@ fun AppBottomNavigation(selectedIndex: Int, navController: NavController) {
             Triple("Inicio", Icons.Default.Home, "inicio"),
             Triple("Buscar", Icons.Default.Search, "hierbas"),
             Triple("Consejos", Icons.Default.Lightbulb, "consejos"),
-            Triple("Mi Jardín", Icons.Default.LocalFlorist, "jardin"),
+            Triple("Jardín", Icons.Default.LocalFlorist, "jardin"),
             Triple("Perfil", Icons.Default.Person, "perfil"),
             Triple("Videos", Icons.Default.PlayCircle, "videos")
         )
@@ -730,15 +717,23 @@ fun AppBottomNavigation(selectedIndex: Int, navController: NavController) {
                             context.startActivity(Intent(context, VideosActivity::class.java))
                         } else {
                             navController.navigate(route) {
-                                popUpTo(navController.graph.startDestinationId) { saveState = true }
+                                popUpTo(navController.graph.startDestinationId) { inclusive = false }
                                 launchSingleTop = true
-                                restoreState = true
                             }
                         }
                     }
                 },
                 icon = { Icon(icon, contentDescription = label) },
-                label = { Text(label, fontWeight = if (selectedIndex == index) FontWeight.Bold else FontWeight.Normal) },
+                label = {
+                    Text(
+                        text = label,
+                        fontSize = 10.sp,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        fontWeight = if (selectedIndex == index) FontWeight.Bold else FontWeight.Normal
+                    )
+                },
+                alwaysShowLabel = false,
                 colors = NavigationBarItemDefaults.colors(
                     selectedIconColor = PrimaryGreen,
                     selectedTextColor = DarkText,
@@ -784,4 +779,3 @@ fun AccessibilityFab() {
         }
     }
 }
-

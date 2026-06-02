@@ -1,3 +1,4 @@
+// Color.kt
 package com.example.appplantas.ui.theme
 
 import androidx.compose.ui.graphics.Color
@@ -9,3 +10,9 @@ val Pink80 = Color(0xFFEFB8C8)
 val Purple40 = Color(0xFF6650a4)
 val PurpleGrey40 = Color(0xFF625b71)
 val Pink40 = Color(0xFF7D5260)
+
+val PrimaryGreen = Color(0xFF6EE619)
+val BackgroundLight = Color(0xFFF7F8F6)
+val Sage = Color(0xFF728863)
+val Earth = Color(0xFF4A3728)
+val DarkText = Color(0xFF182111)
